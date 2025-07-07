@@ -1,0 +1,127 @@
+import 'package:ato_designs/core/common/entity/accepted_gift_types.dart';
+import 'package:ato_designs/core/common/entity/chat_member.dart';
+
+class TelegramChannel {
+  final int accentColorId;
+  final AcceptedGiftTypes acceptedGiftTypes;
+  final List<String> activeUsernames;
+  final bool canSendPaidMedia;
+  final String description;
+  final bool hasVisibleHistory;
+  final String inviteLink;
+  final int linkedChatId;
+  final int maxReactionCount;
+  final int messageAutoDeleteTime;
+  final int id;
+  final String title;
+  final String type;
+  final String username;
+  final List<ChatMember> admins;
+  final int subscribers;
+
+  TelegramChannel({
+    required this.accentColorId,
+    required this.acceptedGiftTypes,
+    required this.activeUsernames,
+    required this.canSendPaidMedia,
+    required this.description,
+    required this.hasVisibleHistory,
+    required this.inviteLink,
+    required this.linkedChatId,
+    required this.maxReactionCount,
+    required this.messageAutoDeleteTime,
+    required this.id,
+    required this.title,
+    required this.type,
+    required this.username,
+    required this.admins,
+    required this.subscribers,
+  });
+
+  factory TelegramChannel.fromJson(Map<String, dynamic> json) {
+    return TelegramChannel(
+      accentColorId: json['accent_color_id'],
+      acceptedGiftTypes: AcceptedGiftTypes.fromJson(
+        json['accepted_gift_types'],
+      ),
+      activeUsernames: List<String>.from(json['active_usernames']),
+      canSendPaidMedia: json['can_send_paid_media'],
+      description: json['description'],
+      hasVisibleHistory: json['has_visible_history'],
+      inviteLink: json['invite_link'],
+      linkedChatId: json['linked_chat_id'],
+      maxReactionCount: json['max_reaction_count'],
+      messageAutoDeleteTime: json['message_auto_delete_time'],
+      id: json['id'],
+      title: json['title'],
+      type: json['type'],
+      username: json['username'],
+      admins: (json["admins"] as List<dynamic>)
+          .map((admin) => ChatMember.fromJson(admin))
+          .toList(),
+      subscribers: json['subscribers'] ?? 0,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'accent_color_id': accentColorId,
+      'accepted_gift_types': acceptedGiftTypes.toJson(),
+      'active_usernames': activeUsernames,
+      'can_send_paid_media': canSendPaidMedia,
+      'description': description,
+      'has_visible_history': hasVisibleHistory,
+      'invite_link': inviteLink,
+      'linked_chat_id': linkedChatId,
+      'max_reaction_count': maxReactionCount,
+      'message_auto_delete_time': messageAutoDeleteTime,
+      'id': id,
+      'title': title,
+      'type': type,
+      'username': username,
+      'subscribers': subscribers,
+    };
+  }
+
+  factory TelegramChannel.empty() {
+    return TelegramChannel(
+      accentColorId: 0,
+      acceptedGiftTypes: AcceptedGiftTypes.empty(),
+      activeUsernames: [],
+      canSendPaidMedia: false,
+      description: '',
+      hasVisibleHistory: false,
+      inviteLink: '',
+      linkedChatId: 0,
+      maxReactionCount: 0,
+      messageAutoDeleteTime: 0,
+      id: 0,
+      title: '',
+      type: '',
+      username: '',
+      admins: [],
+      subscribers: 0,
+    );
+  }
+}
+
+class TelegramChannelUpdate {
+  String? title;
+  String? bio;
+  String? imgPath;
+
+  TelegramChannelUpdate({this.title, this.bio, this.imgPath});
+
+  Map<String, dynamic> toJson() {
+    if (bio == null && title == null) return {};
+    Map<String, dynamic> data = {"title": title, "bio": bio};
+    if (title == null) {
+      data.remove("title");
+    }
+    if (bio == null) {
+      data.remove("bio");
+    }
+
+    return data;
+  }
+}
