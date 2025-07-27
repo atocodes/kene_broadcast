@@ -2,10 +2,8 @@ import "dart:io";
 
 import "package:ato_designs/core/common/appkeys.dart";
 import "package:ato_designs/core/common/entity/telegram_channel.dart";
-import "package:ato_designs/core/common/services/shared_preference_services.dart";
 import "package:flutter/material.dart";
 import "package:url_launcher/url_launcher.dart";
-import "package:ato_designs/feature/ato_design/presentation/widgets/channel_admins_widget.dart";
 
 class ChannelInfoWidget extends StatefulWidget {
   final TelegramChannel channel;
@@ -104,7 +102,7 @@ class _ChannelInfoWidgetState extends State<ChannelInfoWidget> {
             valueWidget: GestureDetector(
               onTap: () async {
                 final url = Uri.parse(
-                  "${AppKeys.telegram_base_url}/@${widget.channel.username}",
+                  "${AppKeys.telegram_base_url}/${widget.channel.username}",
                 );
                 if (await canLaunchUrl(url)) {
                   launchUrl(url, mode: LaunchMode.externalApplication);
@@ -119,9 +117,6 @@ class _ChannelInfoWidgetState extends State<ChannelInfoWidget> {
               ),
             ),
           ),
-        const SizedBox(height: 32),
-        // Admins section
-        ChannelAdminsWidget(admins: widget.channel.admins),
       ],
     );
   }

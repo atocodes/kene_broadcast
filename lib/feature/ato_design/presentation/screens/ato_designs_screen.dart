@@ -11,6 +11,7 @@ import 'package:ato_designs/feature/ato_design/presentation/bloc/ato_designs_cha
 import 'package:ato_designs/feature/ato_design/presentation/bloc/ato_designs_channel_state.dart';
 import 'package:ato_designs/feature/ato_design/presentation/widgets/anouncement_post_form.dart';
 import 'package:ato_designs/feature/ato_design/presentation/widgets/channel_action_widget.dart';
+import 'package:ato_designs/feature/ato_design/presentation/widgets/channel_admins_widget.dart';
 import 'package:ato_designs/feature/ato_design/presentation/widgets/channel_info_widget.dart';
 import 'package:ato_designs/feature/ato_design/presentation/widgets/channel_update_form.dart';
 import 'package:ato_designs/feature/ato_design/presentation/widgets/design_post_from.dart';
@@ -106,9 +107,31 @@ class _AtoDesignsScreenState extends State<AtoDesignsScreen> {
             ),
             body: Padding(
               padding: const EdgeInsets.all(16),
-              child: ListView(
-                children: [ChannelInfoWidget(channel: atoDesignsChannel)],
-              ),
+              child: Platform.isAndroid || Platform.isIOS
+                  ? ListView(
+                      children: [
+                        ChannelInfoWidget(channel: atoDesignsChannel),
+                        const SizedBox(height: 32),
+                        ChannelAdminsWidget(admins: atoDesignsChannel.admins),
+                      ],
+                    )
+                  : Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width * .4,
+                          height: double.infinity,
+                          child: ChannelInfoWidget(channel: atoDesignsChannel),
+                        ),
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width * .4,
+                          height: double.infinity,
+                          child: ChannelAdminsWidget(
+                            admins: atoDesignsChannel.admins,
+                          ),
+                        ),
+                      ],
+                    ),
             ),
             bottomNavigationBar: BottomAppBar(
               child: Row(

@@ -39,28 +39,36 @@ class TelegramChannel {
   });
 
   factory TelegramChannel.fromJson(Map<String, dynamic> json) {
-    return TelegramChannel(
-      accentColorId: json['accent_color_id'],
-      acceptedGiftTypes: AcceptedGiftTypes.fromJson(
-        json['accepted_gift_types'],
-      ),
-      activeUsernames: List<String>.from(json['active_usernames']),
-      canSendPaidMedia: json['can_send_paid_media'],
-      description: json['description'],
-      hasVisibleHistory: json['has_visible_history'],
-      inviteLink: json['invite_link'],
-      linkedChatId: json['linked_chat_id'],
-      maxReactionCount: json['max_reaction_count'],
-      messageAutoDeleteTime: json['message_auto_delete_time'],
-      id: json['id'],
-      title: json['title'],
-      type: json['type'],
-      username: json['username'],
-      admins: (json["admins"] as List<dynamic>)
-          .map((admin) => ChatMember.fromJson(admin))
-          .toList(),
-      subscribers: json['subscribers'] ?? 0,
-    );
+    print(json);
+    try {
+      return TelegramChannel(
+        accentColorId: json['accent_color_id'] ?? 0,
+        acceptedGiftTypes: AcceptedGiftTypes.fromJson(
+          json['accepted_gift_types'],
+        ),
+        activeUsernames: List<String>.from(json['active_usernames']),
+        canSendPaidMedia: json['can_send_paid_media'],
+        description: json['description'],
+        hasVisibleHistory: json['has_visible_history'],
+        inviteLink: json['invite_link'],
+        linkedChatId: json['linked_chat_id'] ?? 0,
+        maxReactionCount: json['max_reaction_count'] ?? 0,
+        messageAutoDeleteTime: json['message_auto_delete_time'] ?? 0,
+        id: json['id'],
+        title: json['title'],
+        type: json['type'],
+        username: json['username'],
+        admins:
+            (json["admins"] as List<dynamic>)
+                .map((admin) => ChatMember.fromJson(admin))
+                .toList() ??
+            [],
+        subscribers: json['subscribers'] ?? 0,
+      );
+    } catch (e) {
+      print(e);
+      throw e;
+    }
   }
 
   Map<String, dynamic> toJson() {
