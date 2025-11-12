@@ -51,6 +51,8 @@ class _ChannelUpdateFormState extends State<ChannelUpdateForm> {
             ? null
             : _bioController.text.trim(),
         imgPath: _imgPath,
+        oldBio: widget.channel.description,
+        oldTitle: widget.channel.title,
       );
       widget.onSubmit(update);
     }

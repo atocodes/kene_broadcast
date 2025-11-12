@@ -32,4 +32,14 @@ class DynamicPostBodyModel {
       "total": total,
     };
   }
+
+  String toHtml() {
+    return """
+${busuness_title != null ? '<b>${busuness_title}</b>\n' : ''}
+<b>Full Name:</b> ${full_name}
+<b>Username:</b> @${user_name}
+<b>Phone Number:</b> ${phone_number}
+<b>Total:</b> ${total.toStringAsFixed(2)} Br
+""";
+  }
 }

@@ -21,4 +21,15 @@ class AnouncementPostModel {
       "imgs": imgs,
     };
   }
+
+  String toHtml() {
+    final date = DateFormat('MMMM d, yyyy').format(DateTime.now());
+
+    return """
+${title != null ? '<b>${title}</b>\n\n' : ''}
+${body}\n
+${footer_note != null ? '\n———\n<i>${footer_note}</i>' : ''}
+\n📅 <i>$date</i>
+""";
+  }
 }

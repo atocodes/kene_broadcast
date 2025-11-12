@@ -11,7 +11,7 @@ class TelegramChannel {
   final String inviteLink;
   final int linkedChatId;
   final int maxReactionCount;
-  final int messageAutoDeleteTime;
+  // final int messageAutoDeleteTime;
   final int id;
   final String title;
   final String type;
@@ -29,7 +29,7 @@ class TelegramChannel {
     required this.inviteLink,
     required this.linkedChatId,
     required this.maxReactionCount,
-    required this.messageAutoDeleteTime,
+    // required this.messageAutoDeleteTime,
     required this.id,
     required this.title,
     required this.type,
@@ -39,7 +39,6 @@ class TelegramChannel {
   });
 
   factory TelegramChannel.fromJson(Map<String, dynamic> json) {
-    print(json);
     try {
       return TelegramChannel(
         accentColorId: json['accent_color_id'] ?? 0,
@@ -53,7 +52,7 @@ class TelegramChannel {
         inviteLink: json['invite_link'],
         linkedChatId: json['linked_chat_id'] ?? 0,
         maxReactionCount: json['max_reaction_count'] ?? 0,
-        messageAutoDeleteTime: json['message_auto_delete_time'] ?? 0,
+        // messageAutoDeleteTime: json['message_auto_delete_time'] ?? 0,
         id: json['id'],
         title: json['title'],
         type: json['type'],
@@ -66,8 +65,7 @@ class TelegramChannel {
         subscribers: json['subscribers'] ?? 0,
       );
     } catch (e) {
-      print(e);
-      throw e;
+      rethrow;
     }
   }
 
@@ -82,7 +80,7 @@ class TelegramChannel {
       'invite_link': inviteLink,
       'linked_chat_id': linkedChatId,
       'max_reaction_count': maxReactionCount,
-      'message_auto_delete_time': messageAutoDeleteTime,
+      // 'message_auto_delete_time': messageAutoDeleteTime,
       'id': id,
       'title': title,
       'type': type,
@@ -102,7 +100,7 @@ class TelegramChannel {
       inviteLink: '',
       linkedChatId: 0,
       maxReactionCount: 0,
-      messageAutoDeleteTime: 0,
+      // messageAutoDeleteTime: 0,
       id: 0,
       title: '',
       type: '',
@@ -117,8 +115,16 @@ class TelegramChannelUpdate {
   String? title;
   String? bio;
   String? imgPath;
+  String oldTitle;
+  String oldBio;
 
-  TelegramChannelUpdate({this.title, this.bio, this.imgPath});
+  TelegramChannelUpdate({
+    this.title,
+    this.bio,
+    this.imgPath,
+    required this.oldBio,
+    required this.oldTitle,
+  });
 
   Map<String, dynamic> toJson() {
     if (bio == null && title == null) return {};

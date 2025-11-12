@@ -34,7 +34,6 @@ class UpdateChannelInfoUsecase {
       }
       return response;
     } catch (e) {
-      print(e.toString());
       rethrow;
     }
   }
