@@ -29,7 +29,7 @@ class _AnouncementPostFormState extends State<AnouncementPostForm> {
     final images = await picker.pickMultiImage();
     if (images.isNotEmpty) {
       setState(() {
-        _imagePaths.clear();
+        // _imagePaths.clear();
         _imagePaths.addAll(images.map((x) => x.path));
       });
     }
@@ -171,13 +171,20 @@ class _AnouncementPostFormState extends State<AnouncementPostForm> {
                         runSpacing: 10,
                         children: _imagePaths
                             .map(
-                              (path) => ClipRRect(
-                                borderRadius: BorderRadius.circular(10),
-                                child: Image.file(
-                                  File(path),
-                                  width: 56,
-                                  height: 56,
-                                  fit: BoxFit.cover,
+                              (path) => GestureDetector(
+                                onDoubleTap: () => setState(() {
+                                  _imagePaths.removeWhere(
+                                    (imgPath) => imgPath == path,
+                                  );
+                                }),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(10),
+                                  child: Image.file(
+                                    File(path),
+                                    width: 56,
+                                    height: 56,
+                                    fit: BoxFit.cover,
+                                  ),
                                 ),
                               ),
                             )

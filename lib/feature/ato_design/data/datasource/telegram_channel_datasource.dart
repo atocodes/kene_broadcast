@@ -1,13 +1,8 @@
-import "dart:convert";
-
-import "package:ato_designs/core/common/appkeys.dart";
 import "package:ato_designs/core/common/entity/telegram_channel.dart";
 import "package:ato_designs/core/common/models/server_response_model.dart";
 import "package:ato_designs/core/common/services/telegram_services.dart";
 import "package:ato_designs/core/request_models/DynamicPostBodyModel.dart";
 import "package:ato_designs/core/request_models/anouncement_post_model.dart";
-import "package:ato_designs/core/services/bloc_providers_service.dart";
-import "package:http/http.dart" as http;
 
 abstract class AtoDesignsChannelRepo {
   Future<ServerResponseModel> createAnouncementPost(
@@ -19,13 +14,15 @@ abstract class AtoDesignsChannelRepo {
 }
 
 class AtoDesignsChannelDatasource implements AtoDesignsChannelRepo {
-  final TelegramServices _telegramServices = TelegramServices();
-  AtoDesignsChannelDatasource();
+  // String chatId;
+  TelegramServices telegramServices;
+  AtoDesignsChannelDatasource({required this.telegramServices});
+  // final TelegramServices telegramServices = TelegramServices(CHATID: );
 
   @override
   Future<TelegramChannel> getChannelInfo() async {
     try {
-      return await _telegramServices.getChannelInfo();
+      return await telegramServices.getChannelInfo();
     } catch (e) {
       rethrow;
     }
@@ -35,7 +32,7 @@ class AtoDesignsChannelDatasource implements AtoDesignsChannelRepo {
     TelegramChannelUpdate body,
   ) async {
     try {
-      return _telegramServices.updateChannelInfo(body);
+      return telegramServices.updateChannelInfo(body);
     } catch (e) {
       rethrow;
     }
@@ -46,7 +43,7 @@ class AtoDesignsChannelDatasource implements AtoDesignsChannelRepo {
     DynamicPostBodyModel body,
   ) async {
     try {
-      return await _telegramServices.createDynamicPost(body);
+      return await telegramServices.createDynamicPost(body);
     } catch (e) {
       rethrow;
     }
@@ -57,7 +54,7 @@ class AtoDesignsChannelDatasource implements AtoDesignsChannelRepo {
     AnouncementPostModel body,
   ) async {
     try {
-      return _telegramServices.createAnouncementPost(body);
+      return telegramServices.createAnouncementPost(body);
     } catch (e) {
       rethrow;
     }

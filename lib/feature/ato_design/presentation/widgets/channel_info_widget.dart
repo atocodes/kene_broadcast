@@ -2,7 +2,11 @@ import "dart:io";
 
 import "package:ato_designs/core/common/appkeys.dart";
 import "package:ato_designs/core/common/entity/telegram_channel.dart";
+import "package:ato_designs/feature/ato_design/presentation/bloc/ato_designs_channel_bloc.dart";
+import "package:ato_designs/feature/ato_design/presentation/bloc/ato_designs_channel_event.dart";
+import "package:ato_designs/feature/ato_design/presentation/widgets/channel_update_form.dart";
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 import "package:url_launcher/url_launcher.dart";
 
 class ChannelInfoWidget extends StatefulWidget {
@@ -59,6 +63,20 @@ class _ChannelInfoWidgetState extends State<ChannelInfoWidget> {
                   ).textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
                 ),
               ],
+            ),
+            IconButton(
+              icon: Icon(Icons.edit),
+              onPressed: () => showModalBottomSheet(
+                context: context,
+                isScrollControlled: true,
+                builder: (_) => ChannelUpdateForm(
+                  channel: widget.channel,
+                  onSubmit: (TelegramChannelUpdate telegramChanelUpdate) =>
+                      context.read<AtoDesignsChannelBloc>().add(
+                        UpdateChannelInfoEvent(update: telegramChanelUpdate),
+                      ),
+                ),
+              ),
             ),
           ],
         ),

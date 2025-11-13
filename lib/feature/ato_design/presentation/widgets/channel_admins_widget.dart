@@ -7,20 +7,14 @@ class ChannelAdminsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (admins.isEmpty) {
-      return const Text('No admins found.');
-    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Admins',
-          style: Theme.of(
-            context,
-          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
-        ),
+        Text('Admins', style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 8),
-        ...admins.map((admin) => _AdminTile(admin: admin)).toList(),
+        if (admins.isEmpty) Text("No Admins Found"),
+        if (admins.isNotEmpty)
+          ...admins.map((admin) => _AdminTile(admin: admin)).toList(),
       ],
     );
   }

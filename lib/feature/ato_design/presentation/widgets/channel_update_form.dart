@@ -96,127 +96,125 @@ class _ChannelUpdateFormState extends State<ChannelUpdateForm> {
       },
       child: Padding(
         padding: MediaQuery.of(context).viewInsets,
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 18),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Center(
-                    child: Container(
-                      width: 40,
-                      height: 4,
-                      margin: const EdgeInsets.only(bottom: 24),
-                      decoration: BoxDecoration(
-                        color: Colors.grey.shade200,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 18),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    margin: const EdgeInsets.only(bottom: 24),
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade200,
+                      borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  Text(
-                    "Update Channel",
-                    style: textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.bold,
+                ),
+                Text(
+                  "Update Channel",
+                  style: textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                spacing,
+                TextFormField(
+                  controller: _titleController,
+                  decoration: InputDecoration(
+                    labelText: "Channel Name",
+                    prefixIcon: Icon(Icons.title, color: colorScheme.primary),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  spacing,
-                  TextFormField(
-                    controller: _titleController,
-                    decoration: InputDecoration(
-                      labelText: "Channel Name",
-                      prefixIcon: Icon(Icons.title, color: colorScheme.primary),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                    validator: (value) {
-                      if (value == null || value.trim().isEmpty) {
-                        return "Channel name is required";
-                      }
-                      return null;
-                    },
-                  ),
-                  spacing,
-                  TextFormField(
-                    controller: _bioController,
-                    decoration: InputDecoration(
-                      labelText: "Bio",
-                      prefixIcon: Icon(
-                        Icons.info_outline,
-                        color: colorScheme.primary,
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                    maxLines: 3,
-                    validator: (value) {
-                      if (value == null || value.trim().isEmpty) {
-                        return "Bio is required";
-                      }
-                      return null;
-                    },
-                  ),
-                  spacing,
-                  TextButton.icon(
-                    onPressed: _pickImage,
-                    icon: Icon(
-                      Icons.image_outlined,
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return "Channel name is required";
+                    }
+                    return null;
+                  },
+                ),
+                spacing,
+                TextFormField(
+                  controller: _bioController,
+                  decoration: InputDecoration(
+                    labelText: "Bio",
+                    prefixIcon: Icon(
+                      Icons.info_outline,
                       color: colorScheme.primary,
                     ),
-                    label: Text(
-                      "Select Profile Picture",
-                      style: TextStyle(
-                        color: colorScheme.primary,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    style: TextButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 12,
-                        horizontal: 8,
-                      ),
-                      foregroundColor: colorScheme.primary,
-                      textStyle: const TextStyle(fontWeight: FontWeight.w500),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  if (_imgPath != null)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 10),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(10),
-                        child: Image.file(
-                          File(_imgPath!),
-                          width: 56,
-                          height: 56,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                    ),
-                  const SizedBox(height: 32),
-                  SizedBox(
-                    width: double.infinity,
-                    child: FilledButton(
-                      onPressed: _isLoading ? null : _handleSubmit,
-                      style: FilledButton.styleFrom(
-                        backgroundColor: colorScheme.primary,
-                        foregroundColor: colorScheme.onPrimary,
-                        padding: const EdgeInsets.symmetric(vertical: 18),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        textStyle: const TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      child: _isLoading
-                          ? const CircularProgressIndicator()
-                          : const Text("Update Channel"),
+                  maxLines: 3,
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return "Bio is required";
+                    }
+                    return null;
+                  },
+                ),
+                spacing,
+                TextButton.icon(
+                  onPressed: _pickImage,
+                  icon: Icon(
+                    Icons.image_outlined,
+                    color: colorScheme.primary,
+                  ),
+                  label: Text(
+                    "Select Profile Picture",
+                    style: TextStyle(
+                      color: colorScheme.primary,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
-                ],
-              ),
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 12,
+                      horizontal: 8,
+                    ),
+                    foregroundColor: colorScheme.primary,
+                    textStyle: const TextStyle(fontWeight: FontWeight.w500),
+                  ),
+                ),
+                if (_imgPath != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 10),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(10),
+                      child: Image.file(
+                        File(_imgPath!),
+                        width: 56,
+                        height: 56,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                const SizedBox(height: 32),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    onPressed: _isLoading ? null : _handleSubmit,
+                    style: FilledButton.styleFrom(
+                      backgroundColor: colorScheme.primary,
+                      foregroundColor: colorScheme.onPrimary,
+                      padding: const EdgeInsets.symmetric(vertical: 18),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      textStyle: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    child: _isLoading
+                        ? const CircularProgressIndicator()
+                        : const Text("Update Channel"),
+                  ),
+                ),
+              ],
             ),
           ),
         ),

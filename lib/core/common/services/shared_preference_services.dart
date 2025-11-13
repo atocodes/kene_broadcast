@@ -8,6 +8,14 @@ class SharedPreferenceServices {
     _prefs = await SharedPreferences.getInstance();
   }
 
+  static Future<void> clearAll() async {
+    try {
+      await _prefs.clear();
+    } catch (e) {
+      rethrow;
+    }
+  }
+
   static Future<void> saveData(String key, String value) async {
     try {
       await _prefs.setString(key, value);

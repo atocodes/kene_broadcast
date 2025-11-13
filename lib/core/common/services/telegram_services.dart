@@ -6,7 +6,6 @@ import 'package:ato_designs/core/common/entity/telegram_channel.dart';
 import 'package:ato_designs/core/common/models/server_response_model.dart';
 import 'package:ato_designs/core/request_models/DynamicPostBodyModel.dart';
 import 'package:ato_designs/core/request_models/anouncement_post_model.dart';
-import 'package:ato_designs/feature/ato_design/presentation/widgets/anouncement_post_form.dart';
 import 'package:telegram/telegram.dart';
 import 'package:http/http.dart' as http;
 
@@ -14,8 +13,10 @@ class TelegramServices {
   String CHATID = AppKeys.CHANNELUSERNAME;
   String TelegramBaseUrl =
       "https://api.telegram.org/bot${AppKeys.TELEGRAMBOTOKEN}";
-  final Map<String, dynamic> REQUESTBODY = {"chat_id": AppKeys.CHANNELUSERNAME};
+  String TelegramFileUrl =
+      "https://api.telegram.org/file/bot${AppKeys.TELEGRAMBOTOKEN}";
 
+  final Map<String, dynamic> REQUESTBODY = {"chat_id": AppKeys.CHANNELUSERNAME};
   TelegramServices() {
     Telegram.setBotToken(AppKeys.TELEGRAMBOTOKEN);
   }
@@ -111,6 +112,7 @@ class TelegramServices {
         throw Exception(response.body);
       }
     } catch (e) {
+      print(e.toString());
       rethrow;
     }
   }
@@ -138,16 +140,31 @@ class TelegramServices {
         if (response.statusCode == 200) {
           return ServerResponseModel(status: "OK");
         } else {
+          print("ERR HERE");
           throw Exception(response.body);
         }
-      } else if (isImgAttaced && body.imgs!.length > 0) {
-        await Telegram.sendPhoto(
-          chatId: CHATID,
-          photo: body.imgs![0],
-          caption: body.toHtml(),
-          parseMode: "HTML",
+      } else if (isImgAttaced && body.imgs!.isNotEmpty) {
+        print("SINGLE IMG");
+        print(body.imgs);
+        var request = http.MultipartRequest(
+          "POST",
+          Uri.parse("$TelegramBaseUrl/sendPhoto"),
         );
-        return ServerResponseModel(status: "OK");
+        request.fields['chat_id'] = CHATID;
+        request.fields['caption'] = body.toHtml();
+        request.fields['parse_mode'] = "HTML";
+
+        var img = await http.MultipartFile.fromPath("photo", body.imgs![0]);
+        request.files.add(img);
+
+        var stream = await request.send();
+        var response = await http.Response.fromStream(stream);
+
+        if (response.statusCode == 200) {
+          return ServerResponseModel(status: "OK");
+        } else {
+          throw Exception(response.body);
+        }
       } else if (!isImgAttaced) {
         await Telegram.sendMessage(
           chatId: CHATID,
@@ -159,6 +176,7 @@ class TelegramServices {
         throw Exception("Unknown error");
       }
     } catch (e) {
+      print(e.toString());
       rethrow;
     }
   }

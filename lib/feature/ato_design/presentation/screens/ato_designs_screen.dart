@@ -1,20 +1,17 @@
 import 'dart:io';
 
+import 'package:ato_designs/core/common/appConsts.dart';
 import 'package:ato_designs/core/common/appkeys.dart';
 import 'package:ato_designs/core/common/entity/telegram_channel.dart';
 import 'package:ato_designs/core/common/services/shared_preference_services.dart';
-import 'package:ato_designs/core/request_models/DynamicPostBodyModel.dart';
-import 'package:ato_designs/core/request_models/anouncement_post_model.dart';
 import 'package:ato_designs/core/services/notification_service.dart';
 import 'package:ato_designs/feature/ato_design/presentation/bloc/ato_designs_channel_bloc.dart';
 import 'package:ato_designs/feature/ato_design/presentation/bloc/ato_designs_channel_event.dart';
 import 'package:ato_designs/feature/ato_design/presentation/bloc/ato_designs_channel_state.dart';
-import 'package:ato_designs/feature/ato_design/presentation/widgets/anouncement_post_form.dart';
-import 'package:ato_designs/feature/ato_design/presentation/widgets/channel_action_widget.dart';
+import 'package:ato_designs/feature/ato_design/presentation/widgets/bottom_bar.dart';
 import 'package:ato_designs/feature/ato_design/presentation/widgets/channel_admins_widget.dart';
 import 'package:ato_designs/feature/ato_design/presentation/widgets/channel_info_widget.dart';
-import 'package:ato_designs/feature/ato_design/presentation/widgets/channel_update_form.dart';
-import 'package:ato_designs/feature/ato_design/presentation/widgets/design_post_from.dart';
+import 'package:ato_designs/feature/settings/presentation/widgets/settings_btn.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -31,6 +28,8 @@ class _AtoDesignsScreenState extends State<AtoDesignsScreen> {
   void _showNotification(void Function(Duration) callback) {
     WidgetsBinding.instance.addPostFrameCallback(callback);
   }
+
+  bool _isLoading = false;
 
   File? loadCachedImage() {
     String? path = SharedPreferenceServices.getValue(
@@ -54,6 +53,8 @@ class _AtoDesignsScreenState extends State<AtoDesignsScreen> {
           }
         },
         builder: (context, state) {
+          _isLoading = state is AtoDesignsLoadingState;
+
           if (state is AtoDesignsChannelInfoFetchedSuccessfulyState) {
             atoDesignsChannel = state.telegramChannel;
           } else if (state is AtoDesignsLoadingState) {
@@ -79,35 +80,10 @@ class _AtoDesignsScreenState extends State<AtoDesignsScreen> {
           }
 
           return Scaffold(
-            appBar: AppBar(
-              title: Text(
-                atoDesignsChannel.title.isEmpty
-                    ? "Ato Designs"
-                    : atoDesignsChannel.title,
-              ),
-              actions: [
-                ElevatedButton.icon(
-                  label: Text("Edit Channel"),
-                  icon: Icon(Icons.edit),
-                  onPressed: () => showModalBottomSheet(
-                    context: context,
-                    isScrollControlled: true,
-                    builder: (_) => ChannelUpdateForm(
-                      channel: atoDesignsChannel,
-                      onSubmit: (TelegramChannelUpdate telegramChanelUpdate) =>
-                          context.read<AtoDesignsChannelBloc>().add(
-                            UpdateChannelInfoEvent(
-                              update: telegramChanelUpdate,
-                            ),
-                          ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
+            appBar: AppBar(title: Text(atoDesignsChannel.title), actions: [SettingsBtn()],),
             body: Padding(
               padding: const EdgeInsets.all(16),
-              child: Platform.isAndroid || Platform.isIOS
+              child: APPCONSTANTS.isMobile
                   ? ListView(
                       children: [
                         ChannelInfoWidget(channel: atoDesignsChannel),
@@ -126,60 +102,50 @@ class _AtoDesignsScreenState extends State<AtoDesignsScreen> {
                         SizedBox(
                           width: MediaQuery.of(context).size.width * .4,
                           height: double.infinity,
-                          child: ChannelAdminsWidget(
-                            admins: atoDesignsChannel.admins,
-                          ),
+                          child: APPCONSTANTS.isMobile
+                              ? ChannelAdminsWidget(
+                                  admins: atoDesignsChannel.admins,
+                                )
+                              : ListView(
+                                  children: [
+                                    Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          "Actions",
+                                          style: Theme.of(
+                                            context,
+                                          ).textTheme.titleLarge,
+                                          textAlign: TextAlign.start,
+                                        ),
+                                        BottomBar(),
+                                      ],
+                                    ),
+                                    ChannelAdminsWidget(
+                                      admins: atoDesignsChannel.admins,
+                                    ),
+                                  ],
+                                ),
                         ),
                       ],
                     ),
             ),
-            bottomNavigationBar: BottomAppBar(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  ActionButton(
-                    icon: Icons.design_services,
-                    label: "Post Design",
-                    color: Theme.of(context).colorScheme.primary,
-                    background: Theme.of(
-                      context,
-                    ).colorScheme.primary.withOpacity(0.08),
-                    onTap: () => showModalBottomSheet(
-                      context: context,
-                      isScrollControlled: true,
-
-                      builder: (_) => DesignPostForm(
-                        onSubmit: (DynamicPostBodyModel body) {
-                          context.read<AtoDesignsChannelBloc>().add(
-                            CreateDynamicPostEvent(body: body),
-                          );
-                        },
-                      ),
+            bottomNavigationBar: Platform.isAndroid || Platform.isIOS
+                ? BottomBar()
+                : null,
+            floatingActionButton: _isLoading
+                ? SizedBox(
+                    width: 15,
+                    height: 15,
+                    child: CircularProgressIndicator(
+                      color: Colors.red,
+                      strokeWidth: 3,
                     ),
-                  ),
-                  ActionButton(
-                    icon: Icons.broadcast_on_home,
-                    label: "Post Content",
-                    color: Theme.of(context).colorScheme.primary,
-                    background: Theme.of(
-                      context,
-                    ).colorScheme.primary.withOpacity(0.08),
-                    onTap: () => showModalBottomSheet(
-                      context: context,
-                      isScrollControlled: true,
-
-                      builder: (_) => AnouncementPostForm(
-                        onSubmit: (AnouncementPostModel body) {
-                          context.read<AtoDesignsChannelBloc>().add(
-                            CreateAnouncemtnPostEvent(body: body),
-                          );
-                        },
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+                  )
+                : null,
           );
         },
       ),

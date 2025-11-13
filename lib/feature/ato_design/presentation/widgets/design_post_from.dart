@@ -189,13 +189,20 @@ class _DesignPostFormState extends State<DesignPostForm> {
                         runSpacing: 10,
                         children: _imagePaths
                             .map(
-                              (path) => ClipRRect(
-                                borderRadius: BorderRadius.circular(10),
-                                child: Image.file(
-                                  File(path),
-                                  width: 56,
-                                  height: 56,
-                                  fit: BoxFit.cover,
+                              (path) => GestureDetector(
+                                onDoubleTap: () => setState(() {
+                                  _imagePaths.removeWhere(
+                                    (imgPath) => imgPath == path,
+                                  );
+                                }),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(10),
+                                  child: Image.file(
+                                    File(path),
+                                    width: 56,
+                                    height: 56,
+                                    fit: BoxFit.cover,
+                                  ),
                                 ),
                               ),
                             )
