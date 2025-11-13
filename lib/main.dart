@@ -1,6 +1,6 @@
 import 'package:ato_designs/core/common/services/shared_preference_services.dart';
 import 'package:ato_designs/core/services/bloc_providers_service.dart';
-import 'package:ato_designs/feature/ato_design/presentation/screens/ato_designs_screen.dart';
+import 'package:ato_designs/feature/social_media/presentation/screens/ato_designs_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:toastification/toastification.dart';

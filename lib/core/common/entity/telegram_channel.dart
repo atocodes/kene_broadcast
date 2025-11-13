@@ -18,6 +18,7 @@ class TelegramChannel {
   final String username;
   final List<ChatMember> admins;
   final int subscribers;
+  final Photo? photo;
 
   TelegramChannel({
     required this.accentColorId,
@@ -36,6 +37,7 @@ class TelegramChannel {
     required this.username,
     required this.admins,
     required this.subscribers,
+    this.photo,
   });
 
   factory TelegramChannel.fromJson(Map<String, dynamic> json) {
@@ -63,6 +65,7 @@ class TelegramChannel {
                 .toList() ??
             [],
         subscribers: json['subscribers'] ?? 0,
+        photo: Photo.fromJson(json['photo'])
       );
     } catch (e) {
       rethrow;
@@ -86,6 +89,7 @@ class TelegramChannel {
       'type': type,
       'username': username,
       'subscribers': subscribers,
+      'photo': photo,
     };
   }
 
@@ -107,6 +111,7 @@ class TelegramChannel {
       username: '',
       admins: [],
       subscribers: 0,
+      photo: null,
     );
   }
 }
@@ -137,5 +142,37 @@ class TelegramChannelUpdate {
     }
 
     return data;
+  }
+}
+
+class Photo {
+  String smallFileId;
+  String smallFileUniqueId;
+  String bigFileId;
+  String bigFileUniqueId;
+
+  Photo({
+    required this.smallFileId,
+    required this.smallFileUniqueId,
+    required this.bigFileId,
+    required this.bigFileUniqueId,
+  });
+
+  factory Photo.fromJson(Map<String, dynamic> json) {
+    return Photo(
+      bigFileId: json['big_file_id'],
+      smallFileId: json['small_file_id'],
+      bigFileUniqueId: json['big_file_unique_id'],
+      smallFileUniqueId: json['small_file_unique_id'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'big_file_id': bigFileId,
+      'small_file_id': smallFileId,
+      'big_file_unique_id': bigFileUniqueId,
+      'small_file_unique_id': smallFileUniqueId,
+    };
   }
 }
