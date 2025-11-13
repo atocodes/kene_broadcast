@@ -1,11 +1,11 @@
-import 'package:ato_designs/feature/social_media/domain/entities/social_post.dart';
-import 'package:ato_designs/request_models/DynamicPostBodyModel.dart';
-import 'package:ato_designs/request_models/anouncement_post_model.dart';
-import 'package:ato_designs/feature/social_media/presentation/bloc/social_media_bloc.dart';
-import 'package:ato_designs/feature/social_media/presentation/bloc/social_media_event.dart';
-import 'package:ato_designs/feature/social_media/presentation/widgets/anouncement_post_form.dart';
-import 'package:ato_designs/feature/social_media/presentation/widgets/channel_action_widget.dart';
-import 'package:ato_designs/feature/social_media/presentation/widgets/design_post_from.dart';
+import 'package:kene_broadcast/feature/social_media/domain/entities/social_post.dart';
+import 'package:kene_broadcast/request_models/DynamicPostBodyModel.dart';
+import 'package:kene_broadcast/request_models/anouncement_post_model.dart';
+import 'package:kene_broadcast/feature/social_media/presentation/bloc/social_media_bloc.dart';
+import 'package:kene_broadcast/feature/social_media/presentation/bloc/social_media_event.dart';
+import 'package:kene_broadcast/feature/social_media/presentation/widgets/anouncement_post_form.dart';
+import 'package:kene_broadcast/feature/social_media/presentation/widgets/channel_action_widget.dart';
+import 'package:kene_broadcast/feature/social_media/presentation/widgets/design_post_from.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

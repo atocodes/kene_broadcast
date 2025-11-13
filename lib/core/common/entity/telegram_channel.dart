@@ -1,5 +1,5 @@
-import 'package:ato_designs/core/common/entity/accepted_gift_types.dart';
-import 'package:ato_designs/core/common/entity/chat_member.dart';
+import 'package:kene_broadcast/core/common/entity/accepted_gift_types.dart';
+import 'package:kene_broadcast/core/common/entity/chat_member.dart';
 
 class TelegramChannel {
   final int accentColorId;

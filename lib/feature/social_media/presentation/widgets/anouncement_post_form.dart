@@ -1,8 +1,7 @@
 import 'dart:io';
-import 'package:ato_designs/request_models/anouncement_post_model.dart';
-import 'package:ato_designs/core/services/notification_service.dart';
-import 'package:ato_designs/feature/social_media/presentation/bloc/social_media_bloc.dart';
-import 'package:ato_designs/feature/social_media/presentation/bloc/social_media_state.dart';
+import 'package:kene_broadcast/request_models/anouncement_post_model.dart';
+import 'package:kene_broadcast/feature/social_media/presentation/bloc/social_media_bloc.dart';
+import 'package:kene_broadcast/feature/social_media/presentation/bloc/social_media_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
@@ -78,7 +77,8 @@ class _AnouncementPostFormState extends State<AnouncementPostForm> {
 
     return BlocListener<SocialMediaBloc, SocialMediaState>(
       listener: (context, state) {
-        if (state is SocialMediaLoadingState) {
+        if (state is SocialMediaPostingState) {
+          print("LOADING>>>>>>");
           _updateLoading(true);
         } else if (state is SocialMediaSuccessState) {
           _updateLoading(false);

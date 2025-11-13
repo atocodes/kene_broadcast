@@ -1,6 +1,6 @@
-import 'package:ato_designs/core/common/models/server_response_model.dart';
-import 'package:ato_designs/request_models/DynamicPostBodyModel.dart';
-import 'package:ato_designs/feature/social_media/data/datasource/telegram/telegram_datasource.dart';
+import 'package:kene_broadcast/core/common/models/server_response_model.dart';
+import 'package:kene_broadcast/request_models/DynamicPostBodyModel.dart';
+import 'package:kene_broadcast/feature/social_media/data/datasource/telegram/telegram_datasource.dart';
 
 class CreateDynamicPost {
   TelegramRepo repo;

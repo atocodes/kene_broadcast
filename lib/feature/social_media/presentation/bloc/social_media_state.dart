@@ -1,7 +1,3 @@
-import 'package:ato_designs/core/common/entity/telegram_channel.dart';
-import 'package:ato_designs/core/common/models/server_response_model.dart';
-import 'package:ato_designs/feature/social_media/domain/entities/social_profile.dart';
-
 abstract class SocialMediaState {}
 
 class SocialMediaInitalState extends SocialMediaState {}
@@ -14,6 +10,11 @@ class SocialMediaLoadingState extends SocialMediaState {
 class SocialMediaSuccessState extends SocialMediaState {
   bool? resoponse;
   SocialMediaSuccessState({this.resoponse});
+}
+
+class SocialMediaPostingState extends SocialMediaState{
+  String? message;
+  SocialMediaPostingState({this.message});
 }
 
 class SocialMediaErrorState extends SocialMediaState {

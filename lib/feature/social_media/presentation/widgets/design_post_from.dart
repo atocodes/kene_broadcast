@@ -1,8 +1,8 @@
 import 'dart:io';
-import 'package:ato_designs/request_models/DynamicPostBodyModel.dart';
-import 'package:ato_designs/core/services/notification_service.dart';
-import 'package:ato_designs/feature/social_media/presentation/bloc/social_media_bloc.dart';
-import 'package:ato_designs/feature/social_media/presentation/bloc/social_media_state.dart';
+import 'package:kene_broadcast/request_models/DynamicPostBodyModel.dart';
+import 'package:kene_broadcast/core/services/notification_service.dart';
+import 'package:kene_broadcast/feature/social_media/presentation/bloc/social_media_bloc.dart';
+import 'package:kene_broadcast/feature/social_media/presentation/bloc/social_media_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
@@ -76,7 +76,6 @@ class _DesignPostFormState extends State<DesignPostForm> {
   }
 
   Future<void> _closeForm() async {
-    await Future.delayed(Duration(seconds: 2));
     Navigator.of(context).pop(); // Close bottom sheet on submit
   }
 
@@ -91,7 +90,10 @@ class _DesignPostFormState extends State<DesignPostForm> {
         if (state is SocialMediaSuccessState) {
           _updateLoading(false);
           _closeForm();
-        } else if (state is SocialMediaErrorState) {
+        }if(state is SocialMediaPostingState){
+          _updateLoading(true);
+        } 
+        else if (state is SocialMediaErrorState) {
           _updateLoading(false);
         }
       },

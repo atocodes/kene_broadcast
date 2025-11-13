@@ -1,5 +1,5 @@
-name: ato_designs
-description: "A new Flutter project."
+name: kene_broadcast
+description: "Multi Post is a cross-platform app that enables users to create and share posts across multiple social media platforms efficiently. It supports image uploads, link sharing, and integrates with popular networks for seamless content distribution."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev

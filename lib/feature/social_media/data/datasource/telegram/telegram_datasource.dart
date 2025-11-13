@@ -1,11 +1,10 @@
 import "dart:convert";
-import "package:ato_designs/core/common/appkeys.dart";
-import "package:ato_designs/core/common/entity/telegram_channel.dart";
-import "package:ato_designs/core/common/models/server_response_model.dart";
-import "package:ato_designs/core/common/services/social_media_service.dart";
-import "package:ato_designs/feature/social_media/domain/entities/social_profile.dart";
-import "package:ato_designs/request_models/DynamicPostBodyModel.dart";
-import "package:ato_designs/request_models/anouncement_post_model.dart";
+import "package:kene_broadcast/core/common/appkeys.dart";
+import "package:kene_broadcast/core/common/entity/telegram_channel.dart";
+import "package:kene_broadcast/core/common/models/server_response_model.dart";
+import "package:kene_broadcast/feature/social_media/domain/entities/social_profile.dart";
+import "package:kene_broadcast/request_models/DynamicPostBodyModel.dart";
+import "package:kene_broadcast/request_models/anouncement_post_model.dart";
 import "package:telegram/telegram.dart";
 import "package:http/http.dart" as http;
 

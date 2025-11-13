@@ -1,6 +1,6 @@
-import 'package:ato_designs/feature/social_media/data/repo/telegram_repo_impl.dart';
-import 'package:ato_designs/feature/social_media/domain/entities/social_post.dart';
-import 'package:ato_designs/feature/social_media/domain/entities/social_profile.dart';
+import 'package:kene_broadcast/feature/social_media/data/repo/telegram_repo_impl.dart';
+import 'package:kene_broadcast/feature/social_media/domain/entities/social_post.dart';
+import 'package:kene_broadcast/feature/social_media/domain/entities/social_profile.dart';
 
 class SocialMediaService {
   final TelegramRepoImpl telegramRepo;

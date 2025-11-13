@@ -1,5 +1,5 @@
-import 'package:ato_designs/core/common/entity/telegram_channel.dart';
-import 'package:ato_designs/feature/social_media/data/datasource/telegram/telegram_datasource.dart';
+import 'package:kene_broadcast/core/common/entity/telegram_channel.dart';
+import 'package:kene_broadcast/feature/social_media/data/datasource/telegram/telegram_datasource.dart';
 
 class FetchChannelInfo {
   TelegramRepo repo;

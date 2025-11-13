@@ -1,4 +1,4 @@
-import 'package:ato_designs/core/common/entity/chat_member.dart';
+import 'package:kene_broadcast/core/common/entity/chat_member.dart';
 import 'package:flutter/material.dart';
 
 class ChannelAdminsWidget extends StatelessWidget {

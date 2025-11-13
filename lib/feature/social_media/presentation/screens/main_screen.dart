@@ -1,28 +1,27 @@
 import 'dart:io';
 
-import 'package:ato_designs/core/common/appConsts.dart';
-import 'package:ato_designs/core/common/appkeys.dart';
-import 'package:ato_designs/core/common/entity/telegram_channel.dart';
-import 'package:ato_designs/core/common/services/shared_preference_services.dart';
-import 'package:ato_designs/core/services/notification_service.dart';
-import 'package:ato_designs/feature/social_media/presentation/bloc/social_media_bloc.dart';
-import 'package:ato_designs/feature/social_media/presentation/bloc/social_media_event.dart';
-import 'package:ato_designs/feature/social_media/presentation/bloc/social_media_state.dart';
-import 'package:ato_designs/feature/social_media/presentation/widgets/create_post_btn.dart';
-import 'package:ato_designs/feature/social_media/presentation/widgets/channel_admins_widget.dart';
-import 'package:ato_designs/feature/social_media/presentation/widgets/channel_info_widget.dart';
+import 'package:kene_broadcast/core/common/appConsts.dart';
+import 'package:kene_broadcast/core/common/entity/telegram_channel.dart';
+import 'package:kene_broadcast/core/common/services/shared_preference_services.dart';
+import 'package:kene_broadcast/core/services/notification_service.dart';
+import 'package:kene_broadcast/feature/social_media/presentation/bloc/social_media_bloc.dart';
+import 'package:kene_broadcast/feature/social_media/presentation/bloc/social_media_event.dart';
+import 'package:kene_broadcast/feature/social_media/presentation/bloc/social_media_state.dart';
+import 'package:kene_broadcast/feature/social_media/presentation/widgets/create_post_btn.dart';
+import 'package:kene_broadcast/feature/social_media/presentation/widgets/channel_admins_widget.dart';
+import 'package:kene_broadcast/feature/social_media/presentation/widgets/channel_info_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class AtoDesignsScreen extends StatefulWidget {
-  const AtoDesignsScreen({super.key});
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
 
   @override
-  State<AtoDesignsScreen> createState() => _AtoDesignsScreenState();
+  State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _AtoDesignsScreenState extends State<AtoDesignsScreen> {
-  TelegramChannel atoDesignsChannel = TelegramChannel.empty();
+class _HomeScreenState extends State<HomeScreen> {
+  TelegramChannel telegramChannel = TelegramChannel.empty();
   File? channel_img;
   void _showNotification(void Function(Duration) callback) {
     WidgetsBinding.instance.addPostFrameCallback(callback);
@@ -47,9 +46,8 @@ class _AtoDesignsScreenState extends State<AtoDesignsScreen> {
         listener: (context, state) {
           if (state is SocialMediaProfileFetchedState) {
             setState(() {
-              // atoDesignsChannel = state.profiles;
               for (var profile in state.profiles) {
-                if (profile is TelegramChannel) atoDesignsChannel = profile;
+                if (profile is TelegramChannel) telegramChannel = profile;
               }
             });
           }
@@ -59,7 +57,7 @@ class _AtoDesignsScreenState extends State<AtoDesignsScreen> {
 
           if (state is SocialMediaProfileFetchedState) {
             for (var profile in state.profiles) {
-              if (profile is TelegramChannel) atoDesignsChannel = profile;
+              if (profile is TelegramChannel) telegramChannel = profile;
             }
           } else if (state is SocialMediaLoadingState) {
             _showNotification(
@@ -76,15 +74,15 @@ class _AtoDesignsScreenState extends State<AtoDesignsScreen> {
           }
 
           return Scaffold(
-            appBar: AppBar(title: Text(atoDesignsChannel.title)),
+            appBar: AppBar(title: Text(telegramChannel.title)),
             body: Padding(
               padding: const EdgeInsets.all(16),
               child: APPCONSTANTS.isMobile
                   ? ListView(
                       children: [
-                        ChannelInfoWidget(channel: atoDesignsChannel),
+                        ChannelInfoWidget(channel: telegramChannel),
                         const SizedBox(height: 32),
-                        ChannelAdminsWidget(admins: atoDesignsChannel.admins),
+                        ChannelAdminsWidget(admins: telegramChannel.admins),
                       ],
                     )
                   : Row(
@@ -93,13 +91,13 @@ class _AtoDesignsScreenState extends State<AtoDesignsScreen> {
                         SizedBox(
                           width: MediaQuery.of(context).size.width * .4,
                           height: double.infinity,
-                          child: ChannelInfoWidget(channel: atoDesignsChannel),
+                          child: ChannelInfoWidget(channel: telegramChannel),
                         ),
                         SizedBox(
                           width: MediaQuery.of(context).size.width * .4,
                           height: double.infinity,
                           child: ChannelAdminsWidget(
-                            admins: atoDesignsChannel.admins,
+                            admins: telegramChannel.admins,
                           ),
                         ),
                       ],

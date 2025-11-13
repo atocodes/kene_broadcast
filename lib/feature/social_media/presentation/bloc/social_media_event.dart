@@ -1,8 +1,5 @@
-import 'package:ato_designs/core/common/entity/telegram_channel.dart';
-import 'package:ato_designs/feature/social_media/domain/entities/social_post.dart';
-import 'package:ato_designs/feature/social_media/domain/entities/social_profile.dart';
-import 'package:ato_designs/request_models/DynamicPostBodyModel.dart';
-import 'package:ato_designs/request_models/anouncement_post_model.dart';
+import 'package:kene_broadcast/feature/social_media/domain/entities/social_post.dart';
+import 'package:kene_broadcast/feature/social_media/domain/entities/social_profile.dart';
 
 abstract class SocialMediaEvent {}
 
