@@ -31,8 +31,6 @@ This project requires a small set of keys and configuration values to connect to
 
 Required values (examples / placeholders):
 
-- apiToken: a server API token used by the app backend (string)
-- baseUrl: base URL for the backend API
 - CHANNELUSERNAME: the Telegram channel username (e.g. @yourchannel)
 - TELEGRAMBOTOKEN: the Telegram bot token (format: 123456:ABC-DEF...)
 
@@ -67,7 +65,7 @@ Notes and best practices:
 2. Clone and setup the project:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/atocodes/kene_broadcast.git
 cd kene_broadcast
 flutter pub get
 ```
@@ -99,7 +97,6 @@ kene_broadcast/
 - [ ] Twitter/X integration
 - [ ] Instagram integration
 - [ ] Facebook/Meta integration
-- [ ] Mastodon integration
 - [ ] Scheduling & retry logic across platforms
 - [ ] Secure credential storage and CI secrets integration
 
@@ -113,12 +110,6 @@ If you'd like to contribute an adapter for another platform, follow the existing
 flutter analyze
 ```
 
-### Testing
-
-```bash
-flutter test
-```
-
 ### Building
 
 ```bash
@@ -126,6 +117,7 @@ flutter test
 flutter build apk          # Android
 flutter build ios          # iOS
 flutter build windows      # Windows
+flutter build linux        # Linux
 ```
 
 ## Contributing

@@ -88,7 +88,6 @@ class TelegramDatasource implements TelegramRepo {
         throw Exception(response.body);
       }
     } catch (e) {
-      print(e.toString());
       rethrow;
     }
   }
@@ -116,12 +115,9 @@ class TelegramDatasource implements TelegramRepo {
         if (response.statusCode == 200) {
           return ServerResponseModel(status: "OK");
         } else {
-          print("ERR HERE");
           throw Exception(response.body);
         }
       } else if (isImgAttaced && body.imgs!.isNotEmpty) {
-        print("SINGLE IMG");
-        print(body.imgs);
         var request = http.MultipartRequest(
           "POST",
           Uri.parse("$TelegramBaseUrl/sendPhoto"),
@@ -152,7 +148,6 @@ class TelegramDatasource implements TelegramRepo {
         throw Exception("Unknown error");
       }
     } catch (e) {
-      print(e.toString());
       rethrow;
     }
   }

@@ -78,7 +78,6 @@ class _AnouncementPostFormState extends State<AnouncementPostForm> {
     return BlocListener<SocialMediaBloc, SocialMediaState>(
       listener: (context, state) {
         if (state is SocialMediaPostingState) {
-          print("LOADING>>>>>>");
           _updateLoading(true);
         } else if (state is SocialMediaSuccessState) {
           _updateLoading(false);
