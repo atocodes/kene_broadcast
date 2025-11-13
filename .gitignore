@@ -48,4 +48,4 @@ app.*.map.json
 .fvm/
 
 # appKeys
-/lib/core/common/appkeys.dart
+lib/core/common/appkeys.dart
