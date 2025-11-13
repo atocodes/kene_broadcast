@@ -1,5 +1,6 @@
 import "dart:io";
 
+import "package:ato_designs/core/common/appConsts.dart";
 import "package:ato_designs/core/common/appkeys.dart";
 import "package:ato_designs/core/common/entity/telegram_channel.dart";
 import "package:ato_designs/feature/social_media/domain/entities/social_profile.dart";
@@ -134,7 +135,7 @@ class _ChannelInfoWidgetState extends State<ChannelInfoWidget> {
             valueWidget: GestureDetector(
               onTap: () async {
                 final url = Uri.parse(
-                  "${AppKeys.telegram_base_url}/${widget.channel.username}",
+                  "${APPCONSTANTS.telegram_base_url}/${widget.channel.username}",
                 );
                 if (await canLaunchUrl(url)) {
                   launchUrl(url, mode: LaunchMode.externalApplication);

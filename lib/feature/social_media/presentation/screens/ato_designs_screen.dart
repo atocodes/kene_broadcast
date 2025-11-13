@@ -32,7 +32,7 @@ class _AtoDesignsScreenState extends State<AtoDesignsScreen> {
 
   File? loadCachedImage() {
     String? path = SharedPreferenceServices.getValue(
-      AppKeys.cacheProfilePicturePathKey,
+      APPCONSTANTS.cacheProfilePicturePathKey,
     );
     return path == null ? null : File(path);
   }
