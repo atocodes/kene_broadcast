@@ -34,7 +34,7 @@ Required values (examples / placeholders):
 - CHANNELUSERNAME: the Telegram channel username (e.g. @yourchannel)
 - TELEGRAMBOTOKEN: the Telegram bot token (format: 123456:ABC-DEF...)
 
-Suggested minimal `appkeys.dart` template (replace the placeholders):
+Suggested minimal `lib/core/common/appkeys.dart` template (replace the placeholders):
 
 ```dart
 class AppKeys {
